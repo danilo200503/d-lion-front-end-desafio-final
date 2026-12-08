@@ -1,0 +1,106 @@
+<div class="upload-page">
+  <div class="dl-card upload-dropzone-wrap">
+    <h3>Documentos Fiscais</h3>
+    <p class="dl-text-muted">Envie XML de notas fiscais. Para planilhas, use <a routerLink="/documentos/csv">Enviar CSV</a>. Cada documento é ligado à empresa a que se refere.</p>
+
+    @if (erroCarregamento()) {
+      <div class="upload-alert">
+        <span class="material-icons">error_outline</span>
+        <span>{{ erroCarregamento() }}</span>
+      </div>
+    }
+
+    @if (empresaAtiva.ativa(); as e) {
+      <p class="upload-destino"><span class="material-icons">domain</span> <span>Os arquivos serão ligados a <strong>{{ e.empresa || e.nome }}</strong>. Para outra empresa, troque a empresa ativa no topo.</span></p>
+    } @else {
+      <p class="upload-destino upload-destino--bloqueado"><span class="material-icons">lock</span> <span>Selecione a empresa ativa no topo da tela para liberar o envio. <a routerLink="/parametrizacao/nova">Cadastrar empresa</a></span></p>
+    }
+
+    <div
+      class="upload-dropzone"
+      [class.upload-dropzone--active]="isDragOver()"
+      [class.upload-dropzone--bloqueada]="!empresaAtiva.ativa()"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave()"
+      (drop)="onDrop($event)"
+    >
+      <span class="material-icons upload-dropzone__icon">cloud_upload</span>
+      <p>Arraste e solte o arquivo XML ou CSV aqui</p>
+      <label class="upload-dropzone__btn">
+        {{ enviando() ? 'Enviando...' : 'Ou clique para selecionar XML ou CSV' }}
+        <input type="file" multiple accept=".xml,.csv" hidden [disabled]="enviando() || !empresaAtiva.ativa()" (change)="onFileSelected($event)" />
+      </label>
+    </div>
+    @if (resumoUltimoEnvio.length > 0) {
+      <div class="upload-resumo">
+        <strong>Último envio, por empresa:</strong>
+        <ul>
+          @for (r of resumoUltimoEnvio; track r.nome) {
+            <li [class.upload-resumo--alerta]="!r.identificada"><span class="material-icons">{{ r.identificada ? 'domain' : 'help_outline' }}</span> {{ r.nome }} — {{ r.qtd }} nota{{ r.qtd === 1 ? '' : 's' }}{{ r.identificada ? '' : ' (empresa não cadastrada)' }}</li>
+          }
+        </ul>
+      </div>
+    }
+    @if (avisosCsv().length > 0) {
+      <div class="upload-avisos">
+        <strong>Algumas linhas do CSV foram ignoradas:</strong>
+        <ul>@for (a of avisosCsv(); track $index) { <li>{{ a }}</li> }</ul>
+      </div>
+    }
+  </div>
+
+  <div class="dl-card upload-history">
+    <div class="upload-history__topo">
+      <h3>Documentos Enviados</h3>
+      <mat-form-field appearance="outline" class="upload-filtro">
+        <mat-label>Filtrar por empresa</mat-label>
+        <mat-select [ngModel]="filtroEmpresa()" (ngModelChange)="filtroEmpresa.set($event)">
+          <mat-option value="ativa">Empresa ativa</mat-option>
+          <mat-option value="sem">Sem empresa identificada</mat-option>
+          <mat-option value="todas">Todas as empresas</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    @if (carregando()) {
+      <p class="dl-text-muted">Carregando documentos...</p>
+    } @else if (historico.length === 0) {
+      <dl-empty-state
+        icon="folder_open"
+        title="Nenhum documento desta empresa"
+        description="Os arquivos XML que você enviar aparecerão aqui."
+      ></dl-empty-state>
+    } @else {
+      <ul class="upload-history__list">
+        @for (arquivo of historico; track arquivo.id) {
+          <li>
+            <span class="material-icons upload-history__file-icon">description</span>
+            <div class="upload-history__info">
+              <span class="upload-history__name">{{ arquivo.nomeArquivo }}</span>
+              <dl-empresa-chip [doc]="arquivo"></dl-empresa-chip>
+              <span class="dl-text-muted upload-history__meta">
+                {{ arquivo.tipoDocumento ?? 'Documento' }}{{ arquivo.numeroNota ? ' nº ' + arquivo.numeroNota : '' }}{{ arquivo.valorTotal ? ' · R$ ' + (arquivo.valorTotal | number:'1.2-2':'pt-BR') : '' }}
+              </span>
+            </div>
+
+            <button type="button" class="upload-history__excluir" (click)="excluir(arquivo)" [attr.aria-label]="'Excluir ' + arquivo.nomeArquivo" title="Excluir arquivo"><span class="material-icons">delete_outline</span></button>
+            <div class="upload-history__status">
+              @if (arquivo.status === 'PROCESSANDO') {
+                <div class="upload-history__progress-track">
+                  <div class="upload-history__progress-fill upload-history__progress-fill--indeterminate"></div>
+                </div>
+              } @else {
+                <span
+                  class="upload-history__badge"
+                  [class.upload-history__badge--erro]="arquivo.status === 'ERRO'"
+                >
+                  {{ statusLabel(arquivo.status) }}
+                </span>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</div>

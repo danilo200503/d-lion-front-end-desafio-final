@@ -1,0 +1,134 @@
+<div class="apuracao">
+  <div class="apuracao__header">
+    <div>
+      <h1 class="dl-display">Apuração</h1>
+      <p class="dl-text-muted">Calcule os tributos devidos no período. Ferramenta de apoio — valide sempre com o contador responsável.</p>
+    </div>
+    <a mat-flat-button color="primary" routerLink="/apuracao/nova">
+      <mat-icon>calculate</mat-icon> Nova Apuração
+    </a>
+  </div>
+
+  <dl-apuracao-tax-engine />
+
+  <mat-card class="dl-card apuracao__table-card">
+    @if (carregando()) {
+      <p class="dl-text-muted">Carregando apurações...</p>
+    } @else if (erro()) {
+      <p class="apuracao__error">{{ erro() }}</p>
+    } @else if (apuracoes().length === 0) {
+      <p class="dl-text-muted">Nenhuma apuração calculada ainda.</p>
+    } @else {
+      <div class="apuracao__table-scroll">
+      <table mat-table [dataSource]="apuracoes()" class="apuracao__table">
+        <ng-container matColumnDef="cliente">
+          <th mat-header-cell *matHeaderCellDef>Cliente</th>
+          <td mat-cell *matCellDef="let a">{{ a.cliente?.nome ?? '—' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="competencia">
+          <th mat-header-cell *matHeaderCellDef>Competência</th>
+          <td mat-cell *matCellDef="let a">{{ a.competencia }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="regimeTributario">
+          <th mat-header-cell *matHeaderCellDef>Regime</th>
+          <td mat-cell *matCellDef="let a">{{ rotuloRegime(a.regimeTributario) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="totalDebitos">
+          <th mat-header-cell *matHeaderCellDef>Débitos</th>
+          <td mat-cell *matCellDef="let a">{{ formatarValor(a.totalDebitos) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="totalCreditos">
+          <th mat-header-cell *matHeaderCellDef>Créditos</th>
+          <td mat-cell *matCellDef="let a">{{ formatarValor(a.totalCreditos) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="valorApurado">
+          <th mat-header-cell *matHeaderCellDef>Valor a recolher</th>
+          <td mat-cell *matCellDef="let a"><strong>{{ formatarValor(a.valorApurado) }}</strong></td>
+        </ng-container>
+
+        <ng-container matColumnDef="acoes">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let a">
+            <button mat-icon-button matTooltip="Memória de cálculo" (click)="alternarMemoria(a)">
+              <mat-icon>functions</mat-icon>
+            </button>
+            <button
+              mat-icon-button
+              matTooltip="Explicar com IA"
+              [disabled]="explicandoId() === a.id"
+              (click)="explicarComIA(a)"
+            >
+              <mat-icon>auto_awesome</mat-icon>
+            </button>
+            <button mat-icon-button matTooltip="Excluir" (click)="excluirApuracao(a)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+        <tr mat-row *matRowDef="let row; columns: colunas"></tr>
+      </table>
+      </div>
+
+      @for (a of apuracoes(); track a.id) {
+        @if (memoriaAberta() === a.id) {
+          <div class="apuracao__memoria">
+            <div class="apuracao__explicacao-ia-titulo">
+              <mat-icon>functions</mat-icon>
+              <span>Memória de cálculo — {{ a.competencia }}</span>
+            </div>
+            @if (a.detalhamento?.memoriaDeCalculo; as m) {
+              <ul>
+                @if (a.detalhamento?.anexoAplicado) {
+                  <li>Anexo aplicado: <strong>{{ a.detalhamento?.anexoAplicado }}</strong> · faixa {{ a.detalhamento?.faixaUtilizada }}ª</li>
+                }
+                @if (a.detalhamento?.fatorR?.valor != null) {
+                  <li>Fator R: <strong>{{ (a.detalhamento?.fatorR?.valor ?? 0) * 100 | number: '1.2-2' }}%</strong> (folha ÷ RBT12)</li>
+                }
+                <li>RBT12: {{ formatarValor(a.detalhamento?.receitaBrutaUltimos12Meses ?? 0) }}</li>
+                <li>Alíquota nominal: {{ (m.aliquotaNominal ?? 0) * 100 | number: '1.2-2' }}% · parcela a deduzir: {{ formatarValor(m.parcelaDeduzir ?? 0) }}</li>
+                @if (a.detalhamento?.recebimentosAntecipados; as r) {
+                  <li>
+                    Ajuste por recebimentos antecipados ({{ r.regime === 'CAIXA' ? 'regime de caixa' : 'regime de competência' }}):
+                    receita informada {{ formatarValor(r.receitaInformada) }}
+                    @if (r.totalRetirado) { − {{ formatarValor(r.totalRetirado) }} (adiantamentos a reconhecer depois) }
+                    @if (r.totalIncluido) { + {{ formatarValor(r.totalIncluido) }} (adiantamentos já reconhecidos neste mês) }
+                    = <strong>{{ formatarValor(r.receitaAjustada) }}</strong> de receita usada no cálculo
+                  </li>
+                  @for (aviso of r.avisos; track aviso) {
+                    <li class="dl-text-muted">{{ aviso }}</li>
+                  }
+                }
+                <li>Alíquota efetiva: <strong>{{ a.detalhamento?.aliquotaEfetivaPercentual | number: '1.2-4' }}%</strong></li>
+                <li class="apuracao__formula">{{ m.formula }}</li>
+                <li>
+                  Tabela: {{ m.tabela?.fonte }} ·
+                  <span class="apuracao__selo" [class.apuracao__selo--ok]="m.tabela?.statusConferencia === 'CONFERIDO'">
+                    {{ m.tabela?.statusConferencia === 'CONFERIDO' ? 'Conferida' : 'Pendente de conferência' }}
+                  </span>
+                </li>
+              </ul>
+            } @else {
+              <p>{{ a.detalhamento?.metodologia ?? 'Sem memória de cálculo detalhada para esta apuração.' }}</p>
+            }
+          </div>
+        }
+        @if (explicacaoAberta() === a.id && a.explicacaoIA) {
+          <div class="apuracao__explicacao-ia">
+            <div class="apuracao__explicacao-ia-titulo">
+              <mat-icon>auto_awesome</mat-icon>
+              <span>Explicação da IA — {{ a.competencia }}</span>
+            </div>
+            <p>{{ a.explicacaoIA }}</p>
+          </div>
+        }
+      }
+    }
+  </mat-card>
+</div>

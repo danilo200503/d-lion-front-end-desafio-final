@@ -1,0 +1,101 @@
+.cartao-redefinir {
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.cartao-redefinir h1 { font-size: 24px; margin: 0 0 4px; }
+.cartao-redefinir > p { margin: 0 0 24px; font-size: 14px; }
+
+.formulario-redefinir {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.formulario-redefinir__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dl-gray-700);
+
+  input {
+    border: 1px solid var(--dl-gray-200);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: var(--dl-font-body);
+    outline: none;
+    transition: border-color 0.15s;
+
+    &:focus { border-color: var(--dl-gold); }
+  }
+}
+
+.formulario-redefinir__erro { color: var(--dl-danger); font-weight: 500; }
+
+.formulario-redefinir__alerta {
+  background: #FCEBEB;
+  color: var(--dl-danger);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.formulario-redefinir__enviar {
+  margin-top: 6px;
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  background: var(--dl-gold);
+  color: var(--dl-black);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover:not(:disabled) { background: var(--dl-gold-dark); }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+
+.cartao-redefinir__rodape {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 13px;
+
+  a { color: var(--dl-gold-dark); font-weight: 600; }
+}
+
+.cartao-redefinir__icone-sucesso {
+  font-size: 46px;
+  color: #2E9B5A;
+  margin-bottom: 10px;
+}
+
+.formulario-redefinir__campo-senha {
+  position: relative;
+  display: flex;
+
+  input { width: 100%; padding-right: 42px !important; }
+}
+
+.formulario-redefinir__olho {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  color: var(--dl-gray-500);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 6px;
+
+  .material-icons { font-size: 19px; }
+
+  &:hover { color: var(--dl-gray-900); }
+}

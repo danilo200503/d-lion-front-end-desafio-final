@@ -1,0 +1,144 @@
+.upload-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+
+.upload-dropzone-wrap, .upload-history { padding: 22px; }
+
+h3 { margin: 0 0 6px; font-size: 15px; }
+
+.upload-dropzone {
+  margin-top: 16px;
+  border: 2px dashed var(--dl-gray-200);
+  border-radius: var(--dl-radius);
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--dl-gray-500);
+  transition: border-color 0.15s, background 0.15s;
+
+  p { margin: 10px 0 16px; font-size: 13px; }
+}
+
+.upload-dropzone--active {
+  border-color: var(--dl-gold);
+  background: var(--dl-gold-light);
+}
+
+.upload-dropzone__icon {
+  font-size: 40px;
+  color: var(--dl-gold);
+}
+
+.upload-dropzone__btn {
+  display: inline-block;
+  background: var(--dl-gold);
+  color: var(--dl-black);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:hover { background: var(--dl-gold-dark); }
+}
+
+.upload-history__list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.upload-history__list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--dl-gray-100);
+}
+
+.upload-history__file-icon { color: var(--dl-gold-dark); }
+
+.upload-history__info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.upload-history__name {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.upload-history__meta { font-size: 11px; }
+
+.upload-history__status { width: 110px; text-align: right; }
+
+.upload-history__progress-track {
+  height: 6px;
+  background: var(--dl-gray-200);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.upload-history__progress-fill {
+  height: 100%;
+  background: var(--dl-gold);
+}
+
+.upload-history__badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--dl-success);
+}
+
+.upload-history__badge--erro { color: var(--dl-danger); }
+
+.upload-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #FCEBEB;
+  color: var(--dl-danger);
+  font-size: 12px;
+
+  .material-icons { font-size: 18px; }
+}
+
+.upload-history__progress-fill--indeterminate {
+  width: 40%;
+  animation: dl-progress-indeterminate 1.1s ease-in-out infinite;
+}
+
+@keyframes dl-progress-indeterminate {
+  0% { margin-left: -40%; }
+  100% { margin-left: 100%; }
+}
+
+.upload-dropzone__modelo { margin-top: 10px; background: none; border: 0; color: var(--dl-gold-dark); text-decoration: underline; cursor: pointer; font-size: 13px; }
+.upload-avisos { margin-top: 12px; padding: 10px 14px; border-radius: 8px; background: #fbeccb; color: #7a5a07; font-size: 13px; ul { margin: 6px 0 0; padding-left: 18px; } }
+
+.upload-empresa { width: 100%; margin-top: 12px; }
+.upload-filtro { width: 230px; }
+.upload-history__topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.upload-resumo { margin-top: 14px; padding: 12px 14px; border-radius: 8px; background: #e8f3ec; font-size: 13px; ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; } li { display: flex; align-items: center; gap: 6px; } .material-icons { font-size: 16px; } }
+.upload-resumo .upload-resumo--alerta { color: #7a5a00; }
+.upload-history__info { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; min-width: 0; }
+
+.upload-destino { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 10px 14px; border-radius: 8px; background: var(--dl-gold-light); font-size: 13px; .material-icons { font-size: 18px; color: var(--dl-gold-dark); } a { font-weight: 600; margin-left: 4px; } }
+.upload-destino--bloqueado { background: #fdecea; color: #8a1c14; .material-icons { color: #b3261e; } }
+.upload-dropzone--bloqueada { opacity: .55; pointer-events: none; }
+.upload-history__excluir { border: none; background: none; cursor: pointer; color: var(--dl-gray-500); padding: 4px; border-radius: 6px; display: inline-flex; &:hover { color: #b3261e; background: #fdecea; } .material-icons { font-size: 20px; } }

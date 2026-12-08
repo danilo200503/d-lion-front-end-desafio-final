@@ -1,0 +1,197 @@
+
+:root {
+    --dl-gold: #D4AF37;
+  --dl-gold-dark: #B8912C;
+  --dl-gold-light: #F5E9C8;
+  --dl-black: #1A1A1A;
+  --dl-white: #FFFFFF;
+  --dl-gray-900: #1F2430;
+  --dl-gray-700: #4B5160;
+  --dl-gray-500: #8A8F98;
+  --dl-gray-200: #E7E8EC;
+  --dl-gray-100: #F5F6F8;
+
+  --dl-success: #2E9E5B;
+  --dl-warning: #E0A82E;
+  --dl-danger: #D64545;
+
+  --dl-radius: 12px;
+  --dl-shadow: 0 4px 18px rgba(26, 26, 26, 0.06);
+
+  --dl-font-display: 'Poppins', sans-serif;
+  --dl-font-body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: var(--dl-font-body);
+  background: var(--dl-gray-100);
+  color: var(--dl-gray-900);
+}
+
+h1, h2, h3, h4, .dl-display {
+  font-family: var(--dl-font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.dl-card {
+  background: var(--dl-white);
+  border-radius: var(--dl-radius);
+  box-shadow: var(--dl-shadow);
+  border: 1px solid var(--dl-gray-200);
+  animation: dl-card-enter 0.3s ease-out;
+}
+
+.mat-mdc-card {
+  animation: dl-card-enter 0.3s ease-out;
+}
+
+@keyframes dl-card-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-card, .mat-mdc-card { animation: none; }
+}
+
+.dl-btn-gold {
+  background: var(--dl-gold) !important;
+  color: var(--dl-black) !important;
+  font-weight: 600 !important;
+}
+
+.dl-btn-gold:hover { background: var(--dl-gold-dark) !important; }
+
+.dl-text-muted { color: var(--dl-gray-500); }
+
+.dl-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 320px;
+  max-width: 420px;
+}
+
+body.dl-a11y-escuro {
+  --dl-white: #1A1A1A;
+  --dl-gray-100: #121212;
+  --dl-gray-200: #333333;
+  --dl-gray-500: #B0B0B0;
+  --dl-gray-700: #D8D8D8;
+  --dl-gray-900: #F5F5F5;
+  --dl-black: #FFFFFF;
+  --dl-gold-light: #3A311A;
+
+  background: var(--dl-gray-100);
+  color: var(--dl-gray-900);
+  color-scheme: dark;
+
+  /* Componentes do Angular Material seguem as mesmas cores do modo escuro. */
+  --mdc-elevated-card-container-color: var(--dl-white);
+  --mdc-outlined-card-container-color: var(--dl-white);
+  --mdc-outlined-card-outline-color: var(--dl-gray-200);
+  --mat-card-subtitle-text-color: var(--dl-gray-500);
+  --mdc-dialog-container-color: var(--dl-white);
+  --mdc-dialog-subhead-color: var(--dl-gray-900);
+  --mdc-dialog-supporting-text-color: var(--dl-gray-700);
+  --mat-select-panel-background-color: var(--dl-white);
+  --mat-select-enabled-trigger-text-color: var(--dl-gray-900);
+  --mat-option-label-text-color: var(--dl-gray-900);
+  --mat-menu-container-color: var(--dl-white);
+  --mat-menu-item-label-text-color: var(--dl-gray-900);
+  --mat-table-background-color: var(--dl-white);
+  --mat-table-header-headline-color: var(--dl-gray-900);
+  --mat-table-row-item-label-text-color: var(--dl-gray-900);
+  --mdc-filled-text-field-container-color: var(--dl-gray-100);
+  --mdc-filled-text-field-input-text-color: var(--dl-gray-900);
+  --mdc-filled-text-field-label-text-color: var(--dl-gray-500);
+  --mdc-outlined-text-field-input-text-color: var(--dl-gray-900);
+  --mdc-outlined-text-field-label-text-color: var(--dl-gray-500);
+  --mdc-outlined-text-field-outline-color: var(--dl-gray-200);
+  --mat-form-field-disabled-input-text-placeholder-color: var(--dl-gray-500);
+  --mdc-list-list-item-label-text-color: var(--dl-gray-900);
+  --mat-expansion-container-background-color: var(--dl-white);
+  --mat-expansion-header-text-color: var(--dl-gray-900);
+  --mat-tab-header-label-text-color: var(--dl-gray-700);
+  --mat-stepper-container-color: var(--dl-white);
+  --mat-snack-bar-container-color: var(--dl-gray-200);
+  --mat-snack-bar-supporting-text-color: var(--dl-gray-900);
+  --mat-sidenav-container-background-color: var(--dl-white);
+
+  select, input, textarea, button { color: inherit; }
+  select option { background: var(--dl-white); color: var(--dl-gray-900); }
+  .mat-mdc-card, .mat-mdc-dialog-surface, .mat-mdc-table { background-color: var(--dl-white); color: var(--dl-gray-900); }
+}
+
+body.dl-a11y-alto-contraste {
+  --dl-gray-500: #000000;
+  --dl-gray-700: #000000;
+  --dl-gray-900: #000000;
+  --dl-gray-200: #000000;
+  --dl-gold: #FFD700;
+  --dl-gold-dark: #B8860B;
+
+  * {
+    text-shadow: none !important;
+  }
+
+  a, button, .mat-mdc-button, [role='button'] {
+    text-decoration: underline;
+  }
+}
+
+body.dl-a11y-alto-contraste.dl-a11y-escuro {
+  --dl-white: #000000;
+  --dl-gray-100: #000000;
+  --dl-gray-900: #FFFFFF;
+  --dl-gray-700: #FFFFFF;
+  --dl-gray-500: #FFFFFF;
+  --dl-gray-200: #FFFFFF;
+  --dl-black: #FFFFFF;
+  --dl-gold: #FFD700;
+}
+
+body.dl-a11y-escala-cinza {
+  filter: grayscale(100%);
+}
+
+.dl-full-width { width: 100%; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--dl-gray-200); border-radius: 8px; }
+
+.dl-dialog-section {
+  font-family: var(--dl-font-display);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dl-gold-dark);
+  margin: 8px 0 12px;
+}
+
+.dl-dialog-content mat-slide-toggle {
+  display: block;
+  margin: 4px 0 18px;
+  font-size: 14px;
+  white-space: normal;
+}
+
+/* Páginas de formulário (substituem os antigos pop-ups) */
+.dl-form-page { display: flex; flex-direction: column; gap: 16px; max-width: 900px; }
+.dl-form-page__voltar { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--dl-gray-600); text-decoration: none; mat-icon { font-size: 18px; width: 18px; height: 18px; } }
+.dl-form-page__card { padding: 20px; h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 16px; mat-icon { color: var(--dl-gold-dark); } } }
+.dl-form-page__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; .span2 { grid-column: span 2; } }
+.dl-form-page__rodape { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 10px; padding: 12px 0; background: var(--dl-gray-50, #f5f6f8); }
+@media (max-width: 700px) { .dl-form-page__grid { grid-template-columns: 1fr; .span2 { grid-column: span 1; } } }
+
+/* Entrada suave do conteúdo ao trocar de tela (acompanha a rolagem animada ao topo). */
+@keyframes dl-entrada-tela { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.main-layout__body > :not(router-outlet) { animation: dl-entrada-tela 0.28s ease-out; }
+@media (prefers-reduced-motion: reduce) { .main-layout__body > :not(router-outlet) { animation: none; } }

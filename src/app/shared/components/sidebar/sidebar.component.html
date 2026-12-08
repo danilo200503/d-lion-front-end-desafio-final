@@ -1,0 +1,65 @@
+<div class="sidebar__overlay" [class.sidebar__overlay--visible]="isOpenMobile()" (click)="fecharMenuMobile()"></div>
+
+<nav class="sidebar" [class.sidebar--mobile-open]="isOpenMobile()">
+  <div class="sidebar__brand">
+    <dl-logo [size]="30"></dl-logo>
+    <button
+      type="button"
+      class="sidebar__close-btn"
+      (click)="fecharMenuMobile()"
+      aria-label="Fechar menu"
+    >
+      <span class="material-icons">close</span>
+    </button>
+  </div>
+
+  <ul class="sidebar__list">
+    @for (grupo of grupos; track grupo.id) {
+      <li>
+        @if (grupo.route) {
+          <a
+            class="sidebar__link"
+            [routerLink]="grupo.route"
+            routerLinkActive="sidebar__link--active"
+            (click)="fecharMenuMobile()"
+          >
+            <span class="material-icons">{{ grupo.icon }}</span>
+            <span>{{ grupo.label }}</span>
+          </a>
+        } @else {
+          <button
+            type="button"
+            class="sidebar__link sidebar__group"
+            [class.sidebar__group--open]="estaAberto(grupo)"
+            [attr.aria-expanded]="estaAberto(grupo)"
+            (click)="alternar(grupo)"
+          >
+            <span class="material-icons">{{ grupo.icon }}</span>
+            <span class="sidebar__group-label">{{ grupo.label }}</span>
+            <span class="material-icons sidebar__chevron">expand_more</span>
+          </button>
+
+          @if (estaAberto(grupo)) {
+            <ul class="sidebar__sub">
+              @for (item of grupo.children; track item.label) {
+                <li>
+                  <a
+                    class="sidebar__sublink"
+                    [routerLink]="item.route"
+                    [queryParams]="item.queryParams"
+                    routerLinkActive="sidebar__sublink--active"
+                    [routerLinkActiveOptions]="exato"
+                    (click)="fecharMenuMobile()"
+                  >
+                    <span class="material-icons">{{ item.icon }}</span>
+                    <span>{{ item.label }}</span>
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        }
+      </li>
+    }
+  </ul>
+</nav>
